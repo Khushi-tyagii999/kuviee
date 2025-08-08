@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyagi's Trends - Fashion For Everyone</title>
+    <meta name="description" content="Discover the latest fashion trends at Tyagi's Trends. Shop clothing, accessories, and more for men, women, and kids.">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Catamaran:wght@200&family=Courgette&family=Dancing+Script:wght@700&family=Edu+TAS+Beginner:wght@700&family=Lato:wght@300;900&family=Mukta:wght@700&family=Mulish:wght@300&family=Open+Sans&family=PT+Sans:ital,wght@1,700&family=Poppins:wght@300&family=Raleway:wght@100&family=Roboto&family=Roboto+Condensed:wght@700&family=Roboto+Slab&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <h1>Tyagi's Trends</h1>
+            </div>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#shop" id="shops">Shop</a></li>
+                <li><a href="#blog" id="blogs">Blog</a></li>
+                 <li><a href="cart.html" id="cart">Cart <span id="cartCounter" class="cart-counter">0</span></a></li>
+                <li><a href="#contact" id="contacts">Contact</a></li>
+                <li><a href="#login-section">Login</a></li>
+            </ul>
+            <div class="icon">
+                <i id="bar" class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+        
+        <div class="main" id="home">
+            <div class="mainText">
+                <h2>Fashion Hub</h2>
+                <h1>Fashion For Always</h1>
+                <h2>ONLY ON TYAGI'S TRENDS</h2>
+                <p>- Explore Features, Discover More, Start Your Journey.</p>
+                <button><a href="#shop">Explore</a></button>
+            </div>
+            <img src="images/main.png" alt="">
+        </div>
+        
+        <section id="collection">
+            <div class="collections">
+                <div class="collection-box">
+                    <img src="https://i.postimg.cc/Xqmwr12c/clothing.webp" alt="img" />
+                    <div class="img-content">
+                        <p>Clothing Collections</p>
+                        <button><a href="#shop">SHOP NOW</a></button>
+                    </div>
+                </div>
+                <div class="collection-box">
+                    <img src="https://i.postimg.cc/8CmBZH5N/shoes.webp" alt="img" />
+                    <div class="img-content">
+                        <p>Shoes Spring</p>
+                        <button><a href="#shop">SHOP NOW</a></button>
+                    </div>
+                </div>
+                <div class="collection-box">
+                    <img src="https://i.postimg.cc/MHv7KJYp/access.webp" alt="img" />
+                    <div class="img-content">
+                        <p>Accessories</p>
+                        <button><a href="#shop">SHOP NOW</a></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="category">
+                    <span class="para"></span>
+                </div>
+                <div class="section_head">
+                    <h3 class="title">Browse by Categories</h3>
+                </div>
+                <div class="categories">
+                    <div class="categ"><i class="fa-solid fa-headphones fa-3x categ_icon"></i> <p class="categ_name"><a href="#shop">Headphones</a></p></div>
+                    <div class="categ"><i class="fa-solid fa-gamepad fa-3x categ_icon"></i> <p class="categ_name">Mens collections</p></div>
+                    <div class="categ"><i class="fa-solid fa-mobile fa-3x categ_icon"></i> <p class="categ_name">Mobiles</p></div>
+                    <div class="categ"><i class="fa-solid fa-couch fa-3x categ_icon"></i> <p class="categ_name">Women collection</p></div>
+                    <div class="categ"><i class="fa-solid fa-camera-retro fa-3x categ_icon"></i> <p class="categ_name">Kids</p></div>
+                    <div class="categ"><i class="fa-solid fa-laptop fa-3x categ_icon"></i> <p class="categ_name">Laptops</p></div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="head">
+            <h1>Trending <span>New Arrival</span></h1>
+        </div>
+        <div class="cards" id="trendingProducts">
+            <!-- Trending products will be loaded dynamically -->
+        </div>
+
+        <div class="shop" id="shop">
+            <div class="head">
+                <h1>Tyagi's  <span>Trends</span></h1>
+            </div>
+            
+            <div class="controls">
+                <input type="text" id="searchInput" placeholder="Search products..." />
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="men">Men</option>
+                    <option value="women">Women</option>
+                    <option value="kids">Kids</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="beauty">Beauty & Personal Care</option>
+                </select>
+                <select id="priceSort">
+                    <option value="">Sort by</option>
+                    <option value="lowToHigh">Price: Low to High</option>
+                    <option value="highToLow">Price: High to Low</option>
+                </select>
+                <button id="searchButton">Search</button>
+            </div>
+            <div id="productList" class="product-grid"></div>
+            
+            <!-- MEN'S COLLECTION -->
+            <div class="category">
+                <h2>Men's Collection</h2>
+                <div class="scroll-wrapper">
+                    <div class="cards scroll-row" id="menProducts">
+                        <!-- Men's products will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- WOMEN'S COLLECTION -->
+            <div class="category">
+                <h2>Women's Collection</h2>
+                <div class="scroll-wrapper">
+                    <div class="cards scroll-row" id="womenProducts">
+                        <!-- Women's products will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- KIDS' COLLECTION -->
+            <div class="category">
+                <h2>Kids' Collection</h2>
+                <div class="scroll-wrapper">
+                    <div class="cards scroll-row" id="kidsProducts">
+                        <!-- Kids' products will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ELECTRONICS COLLECTION -->
+            <div class="category">
+                <h2>Electronics Collection</h2>
+                <div class="scroll-wrapper">
+                    <div class="cards scroll-row" id="electronicsProducts">
+                        <!-- Electronics products will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Beauty & Personal Care COLLECTION -->
+            <div class="category">
+                <h2>Beauty & Personal Care Collection</h2>
+                <div class="scroll-wrapper">
+                    <div class="cards scroll-row" id="beautyProducts">
+                        <!-- Beauty products will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="read" id="blog">
+            <div class="head">
+                <h1>Read <span>Blog's</span></h1>
+            </div>
+            <div class="blog">
+                <div class="blogCard">
+                    <img src="images/blog1.png" alt="">
+                    <p><h5>From the Fashion Journal</h5></p>
+                    <a href="https://codesupply.co/fashion-blogs/">Read More</a>
+                </div>
+                <div class="blogCard">
+                    <img src="images/blog2.png" alt="">
+                    <p><h5>Style Tips & Stories</h5></p>
+                    <a href="https://codesupply.co/fashion-blogs/">Read More</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact" id="contact">
+            <div class="head">
+                <h1>Contact <span>Us</span></h1>
+            </div>
+            <div class="connect">
+                <input type="text" placeholder="Enter Your Name" id="names"> <br>
+                <input type="email" placeholder="Enter Your Email" id="emails"> <br>
+                <input type="text" placeholder="Enter Your Number" id="number"> <br>
+                <textarea placeholder="Enter Your Message" id="message"></textarea>
+                <button onclick="connect()">Connect</button>
+            </div>
+        </div>
+        
+        <section id="login-section">
+            <div class="section">
+                <div class="autherization">
+                    <div class="au_img">
+                        <img src="images/login.png" alt="" class="au_image">
+                    </div>
+                    <div class="content">
+                        <form action="" class="au_form" id="loginform">
+                            <h2 class="titl"> Login to your account</h2>
+                            <p class="para">Enter your correct details only</p>
+                            <div class="grp">
+                                <input type="email" placeholder="Enter your Email-Id" class="grp_ipt" name="email" id="email">
+                            </div>
+                            <div class="grp">
+                                <input type="password" placeholder="Enter your Password" class="grp_ipt" name="password" id="password">
+                            </div>
+                            <div class="grp">
+                                <button class="bttn" type="submit">Login</button>
+                            </div>
+                            <div class="grp1">
+                                <span>Don't have an account?
+                                    <a href="signup.html" class="bttn_link2">Create Now</a>
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container official_services" >
+                <div class="service">
+                    <i class="fa-solid fa-truck-fast fa-3x img_service"></i>
+                    <h3 class="title_service">FREE DELIVERY</h3>
+                    <p class="p_service">Free Delivery for all orders</p>
+                </div>
+                <div class="service">
+                    <i class="fa-solid fa-handshake fa-3x img_service"></i>
+                    <h3 class="title_service"> 24/7 CUSTOMER SUPPORT</h3>
+                    <p class="p_service">Friendly Customer Service</p>
+                </div>
+                <div class="service">
+                    <i class="fa-solid fa-money-bill-transfer fa-3x img_service"></i>
+                    <h3 class="title_service">MONEY BACK GUARANTEE</h3>
+                    <p class="p_service">Money Return within 30 Days</p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="footer">
+            <div class="text">
+                <h2>Tyagi's Trends</h2>
+                <p>2025 Tyagi's Trends<br>
+                <b>Designed with ❤️ for Fashion Lovers</b></p>
+            </div>
+            <div class="text">
+                <h2>Explore</h2>
+                <p>All</p>
+                <p>Rated</p>
+                <p>Scores</p>
+                <p>Scores</p>
+            </div>
+            <div class="text">
+                <h2>Connect</h2>
+                <p>Connect</p>
+                <p>Insta</p>
+                <p>Twitter</p>
+                <p>Facebook</p>
+            </div>
+            <div class="text">
+                <h2>Nity Grity</h2>
+                <p>Term & Condition</p>
+                <p>Privacy Policy</p>
+                <p>FAQs</p>
+                <p>Special credits</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Item Page -->
+    <div class="itemPage">
+        <div class="cross" onclick="closeItemPage()">
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+        <div class="itemPage-content">
+            <div class="itemPage-image">
+                <img id="itemImg" src="" alt="">
+            </div>
+            <div class="itemPage-details">
+                <h3 id="itemName">Product Name</h3>
+                <p id="itemPrice" class="price">₹0.00</p>
+                <div class="itemPage-description">
+                    <p id="itemDescription">Product description</p>
+                </div>
+                <div class="itemPage-specs">
+                    <h4>Specifications</h4>
+                    <div class="specs-list">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span id="itemMaterial">-</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Fit:</span>
+                            <span id="itemFit">-</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Care:</span>
+                            <span id="itemCare">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="itemPage-features">
+                    <h4>Features</h4>
+                    <ul id="itemFeatures">
+                        <!-- Features will be loaded dynamically -->
+                    </ul>
+                </div>
+                <div class="itemPage-purchase">
+                    <div class="quantity-selector">
+                        <label for="itemQuantity">Quantity:</label>
+                        <div class="quantity-controls">
+                            <button id="decreaseQty">-</button>
+                            <input type="number" id="itemQuantity" value="1" min="1">
+                            <button id="increaseQty">+</button>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <span>Total: </span>
+                        <span id="totalPrice">₹0.00</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="addToCartBtn" class="add-to-cart-btn">Add to Cart</button>
+                        <button id="buyNowBtn" class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy Page -->
+    <div class="buyPage">
+        <div class="cross" onclick="closeBuyPage()">
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+        <div class="buyPage-content">
+            <h2>Checkout</h2>
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div class="order-items" id="orderItems">
+                    <!-- Order items will be loaded dynamically -->
+                </div>
+                <div class="order-totals">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="orderSubtotal">₹0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping:</span>
+                        <span id="orderShipping">₹50.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax:</span>
+                        <span id="orderTax">₹0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Total:</span>
+                        <span id="orderTotal">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="shipping-form">
+                <h3>Shipping Information</h3>
+                <form id="shippingForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Choose Payment Method</option>
+                            <option value="upi">UPI</option>
+                            <option value="credit">Credit Card</option>
+                            <option value="cod">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="place-order-btn">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message Popup -->
+    <div id="successPopup" class="popup">
+        <div class="popup-content">
+            <div class="popup-close" onclick="closePopup()">&times;</div>
+            <div class="popup-icon">
+                <i class="fa-solid fa-check-circle"></i>
+            </div>
+            <h3 id="popupTitle">Success!</h3>
+            <p id="popupMessage">Operation completed successfully.</p>
+            <button class="popup-btn" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="scripts/cartManager.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/script.js"></script>
+</body>
+</html>

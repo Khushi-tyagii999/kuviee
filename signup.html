@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Tyagi's Trends</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <style>
+    .signup-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    
+    .signup_form {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .signup_form h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    
+    .signup_form p {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #666;
+    }
+    
+    .signup_form input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    
+    .signup_form button {
+      width: 100%;
+      padding: 12px;
+      background-color: #f05e8a;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    
+    .signup_form button:hover {
+      background-color: #d63384;
+    }
+    
+    .grp1 {
+      text-align: center;
+      margin-top: 15px;
+    }
+    
+    .bttn_link2 {
+      color: #f05e8a;
+      text-decoration: none;
+    }
+    
+    .bttn_link2:hover {
+      text-decoration: underline;
+    }
+    
+    /* Test button styles */
+    .test-section {
+      margin-top: 20px;
+      text-align: center;
+      padding: 15px;
+      background-color: #f0f0f0;
+      border-radius: 8px;
+    }
+    
+    .test-btn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+    }
+    
+    .test-btn:hover {
+      background-color: #45a049;
+    }
+    
+    .debug-info {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #666;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <form class="signup_form" id="signupform" method="POST" onsubmit="return false;">
+      <h2 class="titl">Create your account</h2>
+      <p class="para">Enter your details to sign up</p>
+      <div class="grp">
+        <input type="text" placeholder="Enter your Name" class="signup_name" name="username" required autocomplete="name">
+      </div>
+      <div class="grp">
+        <input type="email" placeholder="Enter your Email-Id" class="signup_email" name="email" required autocomplete="email">
+      </div>
+      <div class="grp">
+        <input type="password" placeholder="Enter your Password" class="signup_password" name="password" required autocomplete="new-password">
+      </div>
+      <div class="grp">
+        <input type="password" placeholder="Confirm Password" class="signup_confirm" name="confirmPassword" required autocomplete="new-password">
+      </div>
+      <div class="grp">
+        <button class="bttn" type="submit">Sign Up</button>
+      </div>
+      <div class="grp1">
+        <span>Already have an account?
+          <a href="index.html#login-section" class="bttn_link2">Login</a>
+        </span>
+      </div>
+    </form>
+    
+    <!-- TEST SECTION - ADD THIS CODE HERE -->
+    <div class="test-section">
+      <h3>Debugging Tools</h3>
+      <button class="test-btn" onclick="testJavaScript()">Test JavaScript</button>
+      <button class="test-btn" onclick="testFormElements()">Test Form Elements</button>
+      <button class="test-btn" onclick="testFormSubmission()">Test Form Submission</button>
+      <button class="test-btn" onclick="testAPI()">Test API Connection</button>
+      <div class="debug-info" id="debugInfo"></div>
+    </div>
+  </div>
+  
+  <!-- Success Message Popup -->
+  <div id="successPopup" class="popup">
+    <div class="popup-content">
+      <div class="popup-close" onclick="closePopup()">&times;</div>
+      <div class="popup-icon">
+        <i class="fa-solid fa-check-circle"></i>
+      </div>
+      <h3 id="popupTitle">Success!</h3>
+      <p id="popupMessage">Operation completed successfully.</p>
+      <button class="popup-btn" onclick="closePopup()">OK</button>
+    </div>
+  </div>
+  
+  <!-- ADD THIS SCRIPT SECTION RIGHT BEFORE CLOSING BODY TAG -->
+  <script>
+    // Test if JavaScript is working
+    function testJavaScript() {
+      console.log('🚀 JavaScript test function called');
+      document.getElementById('debugInfo').innerHTML = '✅ JavaScript is working properly!';
+      alert('✅ JavaScript is working! Check console for details.');
+    }
+    
+    // Test if form elements can be found
+    function testFormElements() {
+      console.log('🔍 Testing form elements...');
+      const form = document.getElementById('signupform');
+      const username = document.querySelector('.signup_name');
+      const email = document.querySelector('.signup_email');
+      const password = document.querySelector('.signup_password');
+      const confirmPassword = document.querySelector('.signup_confirm');
+      
+      const result = {
+        form: form ? '✅ Found' : '❌ Not found',
+        username: username ? '✅ Found' : '❌ Not found',
+        email: email ? '✅ Found' : '❌ Not found',
+        password: password ? '✅ Found' : '❌ Not found',
+        confirmPassword: confirmPassword ? '✅ Found' : '❌ Not found'
+      };
+      
+      console.log('Form elements test result:', result);
+      document.getElementById('debugInfo').innerHTML = 
+        'Form: ' + result.form + '<br>' +
+        'Username: ' + result.username + '<br>' +
+        'Email: ' + result.email + '<br>' +
+        'Password: ' + result.password + '<br>' +
+        'Confirm Password: ' + result.confirmPassword;
+    }
+    
+    // Test form submission prevention
+    function testFormSubmission() {
+      console.log('📝 Testing form submission...');
+      const form = document.getElementById('signupform');
+      
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          console.log('🎯 Form submit event fired!');
+          e.preventDefault();
+          console.log('✅ Default form submission prevented');
+          document.getElementById('debugInfo').innerHTML = '✅ Form submission test successful! Default submission prevented.';
+        });
+        
+        // Trigger a test submission
+        const submitEvent = new Event('submit', { cancelable: true });
+        form.dispatchEvent(submitEvent);
+      } else {
+        console.log('❌ Form not found');
+        document.getElementById('debugInfo').innerHTML = '❌ Form not found!';
+      }
+    }
+    
+    // Test API connection
+    async function testAPI() {
+      console.log('🌐 Testing API connection...');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/auth/test', {
+          method: 'GET'
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          console.log('✅ API connection successful:', data);
+          debugInfo.innerHTML = '✅ API connection successful! Response: ' + JSON.stringify(data);
+        } else {
+          console.log('❌ API connection failed:', response.status);
+          debugInfo.innerHTML = '❌ API connection failed! Status: ' + response.status;
+        }
+      } catch (error) {
+        console.error('❌ API connection error:', error);
+        debugInfo.innerHTML = '❌ API connection error: ' + error.message;
+      }
+    }
+    
+    // Check if DOM is loaded and elements exist
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('📄 DOM fully loaded');
+      
+      const form = document.getElementById('signupform');
+      if (form) {
+        console.log('✅ Signup form found in DOM');
+      } else {
+        console.log('❌ Signup form not found in DOM');
+      }
+      
+      // Check if auth.js script is loaded
+      setTimeout(() => {
+        if (typeof signup === 'function') {
+          console.log('✅ signup function is available');
+        } else {
+          console.log('❌ signup function is not available');
+        }
+      }, 100);
+    });
+  </script>
+  
+  <!-- Load the main auth script -->
+  <script src="scripts/auth.js"></script>
+</body>
+</html>
